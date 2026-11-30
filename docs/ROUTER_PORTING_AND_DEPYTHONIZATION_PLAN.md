@@ -108,6 +108,21 @@ Notes: Archer C6 v3.0 and v3.2 use MediaTek chips and are different hardware, so
 | MT7988A (Filogic 880) | 4 cores ARM64 Cortex-A73 | Banana Pi BPI-R4 | Go static binary; 10 GbE, the top MediaTek target |
 
 All of them follow *Generic First* in `DEPYTHONIZATION_ROADMAP.md`: the code is the same as on the PC and the Pi 4, only the backends (service control, firewall, Wi-Fi, flash layout, offload) differ, and no device runs Python.
+
+### 1.4 Recommended Routers to Buy for the Native Build (2026-11-30)
+
+> **Status: recommendation, figures and prices to verify.** Written after the TL-WR1043ND v1 field run (32 MiB RAM: a 4-stream iPerf3 test ran the kernel out of memory, the best test was 31.8 Mbit/s, and HTTPS engines do not fit in `nmbd`). The models below run OpenWrt on 64-bit ARM, so the **general** native build (TLS, every speed engine, the full Web UI) runs on them unchanged, not the cut-down router profile. Specifications and prices are from memory and must be checked against the OpenWrt Table of Hardware and current shops before buying.
+
+| Model | SoC, RAM, storage | Ports | Why | Approx. price |
+| :--- | :--- | :--- | :--- | :--- |
+| **OpenWrt One** | MT7981B, 2 cores A53, 1 GB DDR4, 256 MB NAND + 16 MB NOR, M.2 NVMe slot | 2.5 GbE + 1 GbE | The OpenWrt project's own board: longest support, documented recovery | ~€90 |
+| **GL.iNet GL-MT6000 (Flint 2)** | MT7986A, 4 cores A53 2.0 GHz, 1 GB, 8 GB eMMC | 2x 2.5 GbE + 4x 1 GbE | Best all-rounder; most likely to reach 1 Gbit/s tests | ~€140 |
+| **Banana Pi BPI-R3 / R3 Mini** | MT7986A, 4 cores A53, 2 GB, 8 GB eMMC | 2.5 GbE / SFP | Most RAM and storage for the money; bare board (case and power supply extra) | ~€80–110 |
+| **GL.iNet GL-MT3000 (Beryl AX)** | MT7981B, 2 cores A53, 512 MB | 2.5 GbE WAN + 1 GbE | Small, USB-C powered, travel use | ~€80 |
+| **Cudy WR3000 / Xiaomi AX3000T** | MT7981B, 2 cores A53, 256–512 MB | 1 GbE | Cheapest with official OpenWrt; enough for measuring, tight for the full feature set | ~€30–50 |
+| **FriendlyElec NanoPi R5S / R6S** | RK3568 / RK3588S, 4–8 cores, 4–8 GB | 2.5 GbE ports, no Wi-Fi | A small computer rather than a router; gigabit tests with room to spare | ~€100–170 |
+
+Recommendation: **GL-MT6000 (Flint 2)** for gigabit speed tests, or **OpenWrt One** for the best long-term OpenWrt support. Any of these with 512 MB or more avoids the memory problems of the TL-WR1043ND. Whether the 2-core MT7981 boards reach a full 1 Gbit/s single test is not known and is measured on the device before it is promised. Each new model gets an image record (work plan section 5) and its offload settings (section 1.3, MediaTek PPE/WED) before NMB is installed on it.
 ---
 
 ## 2. Why 100% De-Pythonization is Mandatory for Routers
